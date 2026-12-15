@@ -161,6 +161,7 @@ jobs:
           BUILD_COMMAND: ${{ inputs.android_build }}
           BUILD_ARGS: ${{ inputs.build_args }}
           BUILD_ARGS_SECRET: ${{ secrets.BUILD_ARGS }}
+          KETOTABLE_URLS: ${{ secrets.KETOTABLE_URLS }}   # 앱 파일 받는 주소(비밀값)
           ARTIFACT: ${{ inputs.apk_path }}
           FRAMEWORK: ${{ inputs.framework }}   # through env, like the others: ${{ }} in run: is shell
         run: bash scripts/build/android.sh "$APP_DIR" "$FRAMEWORK"
@@ -224,6 +225,7 @@ jobs:
           BUILD_COMMAND: ${{ inputs.ios_build }}
           BUILD_ARGS: ${{ inputs.build_args }}
           BUILD_ARGS_SECRET: ${{ secrets.BUILD_ARGS }}
+          KETOTABLE_URLS: ${{ secrets.KETOTABLE_URLS }}   # 앱 파일 받는 주소(비밀값)
           ARTIFACT: ${{ inputs.ios_app_path }}
           IOS_SCHEME: ${{ vars.IOS_SCHEME }}   # optional repo variable, for projects with several schemes
           FRAMEWORK: ${{ inputs.framework }}   # through env, like the others: ${{ }} in run: is shell
@@ -328,6 +330,7 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ (inputs.replay_traces == '' || inputs.repair != '') && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
           ANTHROPIC_API_KEY: ${{ (inputs.replay_traces == '' || inputs.repair != '') && secrets.ANTHROPIC_API_KEY || '' }}
           PERSONA: ${{ matrix.persona }}
+          KETOTABLE_LOGINS: ${{ secrets.KETOTABLE_LOGINS }}   # 시험 계정 로그인(비밀값)
           DEVICE: ${{ matrix.device }}
           FONT_SCALE: ${{ matrix.font_scale }}
           THEME: ${{ matrix.theme }}
@@ -457,6 +460,7 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PERSONA: ${{ matrix.persona }}
+          KETOTABLE_LOGINS: ${{ secrets.KETOTABLE_LOGINS }}   # 시험 계정 로그인(비밀값)
           TEXT_SIZE: ${{ matrix.text_size }}
           THEME: ${{ matrix.theme }}
           INCREASE_CONTRAST: ${{ matrix.increase_contrast }}
@@ -531,6 +535,7 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PERSONA: ${{ matrix.persona }}
+          KETOTABLE_LOGINS: ${{ secrets.KETOTABLE_LOGINS }}   # 시험 계정 로그인(비밀값)
           DEVICE: ${{ matrix.device }}
           WEB_DEVICE: ${{ matrix.emulate }}
           THEME: ${{ matrix.theme }}

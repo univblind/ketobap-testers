@@ -74,7 +74,7 @@ Use the app end to end, exactly like a real person in your country would, and re
    (the labels appear one by one). Check it as described in step 1 below.
 2. Tap "Create my keto plan" and go through the onboarding questions like your persona would, screenshot each.
    Stop at the sign-in step (do NOT try real Google/Kakao/Apple sign-in).
-3. Log in with your test account by running exactly:  (it opens a login link in the app).
+3. Log in with your test account by running exactly: `bash ketotable/login.sh` (it opens a login link in the app).
    Wait 5 seconds, take a screenshot. You should now be on Home. If not, report it and run it once more.
 
 ## Walk through every feature (screenshot each step)
